@@ -1,0 +1,101 @@
+#include <iostream>
+using namespace std;
+
+class Bank
+{
+private:
+    int accNo;
+    string name;
+    float balance;
+
+public:
+    void create()
+    {
+        cout << "Enter Account Number: ";
+        cin >> accNo;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Balance: ";
+        cin >> balance;
+    }
+
+    void deposit()
+    {
+        float amt;
+        cout << "Enter Amount to Deposit: ";
+        cin >> amt;
+
+        balance += amt;
+        cout << "Amount Deposited Successfully\n";
+    }
+
+    void withdraw()
+    {
+        float amt;
+        cout << "Enter Amount to Withdraw: ";
+        cin >> amt;
+
+        if (amt <= balance)
+        {
+            balance -= amt;
+            cout << "Amount Withdrawn Successfully\n";
+        }
+        else
+        {
+            cout << "Insufficient Balance\n";
+        }
+    }
+
+    void display()
+    {
+        cout << "\nAccount Number: " << accNo;
+        cout << "\nName: " << name;
+        cout << "\nBalance: " << balance << endl;
+    }
+};
+
+int main()
+{
+    Bank b;
+    int choice;
+
+    b.create();
+
+    do
+    {
+        cout << "\n\n1.Deposit";
+        cout << "\n2.Withdraw";
+        cout << "\n3.Display";
+        cout << "\n4.Exit";
+
+        cout << "\nEnter Choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            b.deposit();
+            break;
+
+        case 2:
+            b.withdraw();
+            break;
+
+        case 3:
+            b.display();
+            break;
+
+        case 4:
+            cout << "Thank You";
+            break;
+
+        default:
+            cout << "Invalid Choice";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
